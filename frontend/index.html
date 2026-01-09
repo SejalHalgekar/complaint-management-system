@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Complaint Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-bg">
+    <div class="container py-5">
+      <header class="d-flex align-items-center justify-content-between mb-4">
+        <div>
+          <h1 class="title">Complaint Management</h1>
+          <p class="subtitle">Register and track employee complaints with style ✨</p>
+        </div>
+        <div class="brand-badge">CMS</div>
+      </header>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <section class="card glass card-3d p-4" id="formCard">
+            <h3 class="mb-3">Register Complaint</h3>
+            <form id="complaintForm" novalidate>
+              <div class="mb-3 form-floating">
+                <input type="text" class="form-control" id="employeeId" placeholder="Employee ID">
+                <label for="employeeId">Employee ID</label>
+                <div class="invalid-feedback" id="err-employeeId"></div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select class="form-select" id="category">
+                  <option value="">Select category</option>
+                  <option>IT</option>
+                  <option>HR</option>
+                  <option>Infrastructure</option>
+                  <option>Other</option>
+                </select>
+                <div class="invalid-feedback" id="err-category"></div>
+              </div>
+
+              <div class="mb-3 form-floating">
+                <textarea class="form-control" placeholder="Leave a description here" id="description" style="height:100px"></textarea>
+                <label for="description">Complaint Description</label>
+                <div class="invalid-feedback" id="err-description"></div>
+              </div>
+
+              <div class="d-flex gap-2 align-items-center">
+                <button type="submit" class="btn btn-primary btn-glow">Submit Complaint</button>
+                <div id="formMsg" class="ms-2 small text-success"></div>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <div class="col-lg-6">
+          <section class="card glass card-3d p-4" id="dashboardCard">
+            <h3 class="mb-3">Complaint Dashboard</h3>
+            <div class="d-flex mb-3">
+              <button id="loadBtn" class="btn btn-outline-primary btn-glow me-2">Load Complaints</button>
+              <button id="clearBtn" class="btn btn-outline-secondary">Clear</button>
+            </div>
+            <div id="complaintArea">
+              <div class="placeholder-hero" id="emptyState">
+                <div class="empty-anim">😌</div>
+                <div class="empty-text">No complaints available</div>
+              </div>
+              <div id="tableWrap" class="table-responsive" style="display:none">
+                <table class="table table-hover align-middle animated-table">
+                  <thead class="thead-light">
+                    <tr>
+                      <th>Complaint ID</th>
+                      <th>Employee ID</th>
+                      <th>Category</th>
+                      <th>Description</th>
+                      <th>Date</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="complaintsTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="mt-5 text-center small text-muted">Made with ❤️ — Modern UI demo</footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
